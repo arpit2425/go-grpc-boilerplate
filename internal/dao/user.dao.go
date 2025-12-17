@@ -7,6 +7,7 @@ import (
 	"url/internal/repositories"
 
 	"go.mongodb.org/mongo-driver/bson"
+	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
@@ -22,8 +23,12 @@ func NewUserDAO(db *mongo.Database) repositories.UserRepository {
 
 func (d *userDAO) FindByID(ctx context.Context, id string) (*models.User, error) {
 	var user models.User
+	oid, err := primitive.ObjectIDFromHex(id)
+	if err != nil {
+		return nil, err
+	}
 
-	err := d.collection.FindOne(ctx, bson.M{"_id": id}).Decode(&user)
+	err = d.collection.FindOne(ctx, bson.M{"_id": oid}).Decode(&user)
 	if err != nil {
 		return nil, err
 	}

@@ -28,6 +28,7 @@ func (s *userService) GetUser(
 	ctx context.Context,
 	id string,
 ) (*models.User, error) {
+
 	log.Printf("Getting user %s for %s", id, s.cfg.AppName)
 	return s.repo.FindByID(ctx, id)
 }

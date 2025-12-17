@@ -28,7 +28,7 @@ func (c *UserController) GetUser(
 	}
 
 	return connect.NewResponse(&userpb.GetUserResponse{
-		Id:   user.ID,
+		Id:   user.ID.Hex(),
 		Name: user.Name,
 	}), nil
 }
@@ -38,6 +38,6 @@ func (c UserController) CreateUser(ctx context.Context, req *connect.Request[use
 		return nil, err
 	}
 	return connect.NewResponse(&userpb.CreateUserResponse{
-		Id: user.ID,
+		Id: user.ID.Hex(),
 	}), nil
 }
