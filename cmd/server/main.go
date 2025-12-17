@@ -4,12 +4,16 @@ import (
 	"log"
 	"net/http"
 
+	"url/internal/config"
 	"url/internal/server"
 )
 
 func main() {
-	handler := server.NewRouter()
+	cfg := config.Load()
+	handler := server.NewRouter(cfg)
 
-	log.Println("ConnectRPC server running on :8080")
-	log.Fatal(http.ListenAndServe(":8080", handler))
+	addr := ":" + cfg.AppPort
+	log.Printf("%s running on %s\n", cfg.AppName, cfg.AppPort)
+
+	log.Fatal(http.ListenAndServe(addr, handler))
 }
