@@ -12,6 +12,8 @@ type Config struct {
 	AppEnv   string
 	AppPort  string
 	LogLevel string
+	MongoURI string
+	MongoDB  string
 }
 
 func Load() *Config {
@@ -27,6 +29,9 @@ func Load() *Config {
 		AppEnv:   getEnv("APP_ENV", "local"),
 		AppPort:  getEnv("APP_PORT", "8080"),
 		LogLevel: getEnv("LOG_LEVEL", "info"),
+		MongoURI: getEnv("MONGO_URI", "mongodb://localhost:27017"),
+		MongoDB:  getEnv("MONGO_DB", "appdb"),
+
 	}
 
 	log.Printf("Config loaded: env=%s port=%s\n", cfg.AppEnv, cfg.AppPort)

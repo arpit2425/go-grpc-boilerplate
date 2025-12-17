@@ -11,6 +11,8 @@ data:
   APP_PORT: "8080"
   LOG_LEVEL: info
   ENABLE_DEBUG: "false"
+  MONGO_URI: "mongodb://mongodb.default.svc.cluster.local:27017"
+  MONGO_DB: "db"
 
 ---
 # ===============================

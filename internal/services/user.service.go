@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"url/internal/config"
@@ -11,6 +12,7 @@ import (
 
 type UserService interface {
 	GetUser(ctx context.Context, id string) (*models.User, error)
+	CreateUser(ctx context.Context, name string) (*models.User, error)
 }
 
 type userService struct {
@@ -28,4 +30,17 @@ func (s *userService) GetUser(
 ) (*models.User, error) {
 	log.Printf("Getting user %s for %s", id, s.cfg.AppName)
 	return s.repo.FindByID(ctx, id)
+}
+
+func (s *userService) CreateUser(ctx context.Context, name string) (*models.User, error) {
+	user := &models.User{
+		Name: name,
+	}
+	log.Printf("Creating user %s for %s", user.ID, s.cfg.AppName)
+	err := s.repo.Create(ctx, user)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Println(user)
+	return user, nil
 }

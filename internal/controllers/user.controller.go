@@ -3,9 +3,10 @@ package controllers
 import (
 	"context"
 
-	"connectrpc.com/connect"
 	userpb "url/internal/proto/user/v1"
 	"url/internal/services"
+
+	"connectrpc.com/connect"
 )
 
 type UserController struct {
@@ -29,5 +30,14 @@ func (c *UserController) GetUser(
 	return connect.NewResponse(&userpb.GetUserResponse{
 		Id:   user.ID,
 		Name: user.Name,
+	}), nil
+}
+func (c UserController) CreateUser(ctx context.Context, req *connect.Request[userpb.CreateUserRequest]) (*connect.Response[userpb.CreateUserResponse], error) {
+	user, err := c.service.CreateUser(ctx, req.Msg.Name)
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&userpb.CreateUserResponse{
+		Id: user.ID,
 	}), nil
 }

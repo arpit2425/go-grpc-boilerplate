@@ -1,6 +1,6 @@
 package models
 
 type User struct {
-	ID   string
-	Name string
+	ID   string `bson:"_id" json:"id"`
+	Name string `bson:"name" json:"name"`
 }

@@ -1,11 +1,13 @@
 package server
 
 import (
+	"log"
 	"net/http"
 
 	"url/internal/config"
 	"url/internal/controllers"
-	"url/internal/repositories"
+	"url/internal/dao"
+	"url/internal/db"
 	"url/internal/routes"
 	"url/internal/services"
 )
@@ -19,7 +21,13 @@ func NewRouter(cfg *config.Config) http.Handler {
 	routes.RegisterHealthRoutes(mux, healthController)
 
 	// user
-	userRepo := repositories.NewUserRepository()
+	client, err := db.NewMongoClient(cfg.MongoURI)
+	if err != nil {
+		log.Fatal(err)
+	}
+	database := client.Database(cfg.MongoDB)
+	userRepo := dao.NewUserDAO(database)
+
 	userService := services.NewUserService(userRepo, cfg)
 	userController := controllers.NewUserController(userService)
 	routes.RegisterUserRoutes(mux, userController)
