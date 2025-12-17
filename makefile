@@ -66,7 +66,9 @@ kind-deploy: ## Deploy app to kind (build + load + apply)
 	@echo "🚀 Deploying app to kind"
 	make docker-build
 	make kind-load
-	kubectl apply -f connect-backend.yaml
+	kubectl apply -f backend.yaml
+
+
 
 # =========================
 # Cleanup
@@ -79,6 +81,12 @@ clean: ## Clean generated files and binaries
 
 tidy: ## Go mod tidy
 	$(GO) mod tidy
+
+
+curl:
+	curl -X POST http://localhost:30080/user.v1.UserService/GetUser \
+  -H "Content-Type: application/json" \
+  -d '{}'	
 
 # =========================
 # Help
