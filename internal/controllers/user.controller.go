@@ -3,6 +3,7 @@ package controllers
 import (
 	"context"
 
+	"url/internal/mapper"
 	userpb "url/internal/proto/user/v1"
 	"url/internal/services"
 
@@ -39,5 +40,15 @@ func (c UserController) CreateUser(ctx context.Context, req *connect.Request[use
 	}
 	return connect.NewResponse(&userpb.CreateUserResponse{
 		Id: user.ID.Hex(),
+	}), nil
+}
+
+func (c UserController) GetUsers(ctx context.Context, req *connect.Request[userpb.GetUsersRequest]) (*connect.Response[userpb.GetUsersResponse], error) {
+	users, err := c.service.GetUsers(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return connect.NewResponse(&userpb.GetUsersResponse{
+		Users: mapper.UsersToProto(users),
 	}), nil
 }

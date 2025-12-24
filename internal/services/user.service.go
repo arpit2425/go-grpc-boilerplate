@@ -13,6 +13,7 @@ import (
 type UserService interface {
 	GetUser(ctx context.Context, id string) (*models.User, error)
 	CreateUser(ctx context.Context, name string) (*models.User, error)
+	GetUsers(ctx context.Context) ([]*models.User,error)
 }
 
 type userService struct {
@@ -44,4 +45,7 @@ func (s *userService) CreateUser(ctx context.Context, name string) (*models.User
 	}
 	fmt.Println(user)
 	return user, nil
+}
+func (s *userService) GetUsers(ctx context.Context) ([]*models.User,error){
+	return s.repo.Find(ctx)
 }

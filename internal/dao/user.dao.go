@@ -37,6 +37,19 @@ func (d *userDAO) FindByID(ctx context.Context, id string) (*models.User, error)
 }
 
 func (d *userDAO) Create(ctx context.Context, user *models.User) error {
-	_, err := d.collection.InsertOne(ctx, user)
-	return err
+	result, err := d.collection.InsertOne(ctx, user)
+	if err != nil {
+		return err
+	}
+	user.ID = result.InsertedID.(primitive.ObjectID)
+	return nil
+}
+func (d *userDAO) Find(ctx context.Context) ([]*models.User,error){
+	users:=make([]*models.User,0)
+	cur,err:=d.collection.Find(ctx,bson.D{})
+	if err !=nil{
+		return users,err
+	}
+	cur.All(ctx,&users)
+	return users,nil
 }

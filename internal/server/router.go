@@ -19,6 +19,9 @@ func NewRouter(cfg *config.Config) http.Handler {
 	healthService := services.NewHealthService(cfg)
 	healthController := controllers.NewHealthController(healthService)
 	routes.RegisterHealthRoutes(mux, healthController)
+	productService := services.NewProductService()
+	productController := controllers.NewProductController(productService)
+	routes.RegisterProductRoutes(mux, productController)
 
 	// user
 	client, err := db.NewMongoClient(cfg.MongoURI)
@@ -32,5 +35,5 @@ func NewRouter(cfg *config.Config) http.Handler {
 	userController := controllers.NewUserController(userService)
 	routes.RegisterUserRoutes(mux, userController)
 
-	return mux
+	return CORSMiddleware(mux)
 }

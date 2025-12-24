@@ -5,13 +5,12 @@
 package healthpbconnect
 
 import (
+	connect "connectrpc.com/connect"
 	context "context"
 	errors "errors"
+	v1 "url/internal/proto/health/v1"
 	http "net/http"
 	strings "strings"
-	v1 "url/internal/proto/health/v1"
-
-	connect "connectrpc.com/connect"
 )
 
 // This is a compile-time assertion to ensure that this generated file and the connect package are
